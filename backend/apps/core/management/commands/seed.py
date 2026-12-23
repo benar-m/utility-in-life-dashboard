@@ -63,7 +63,7 @@ from apps.resources.models import Resource, ResourceAccessGrant, ResourceInteres
 
 MAIN_TERM = "2026 Term 3 Tuition"
 HOLIDAY_TERM = "2026 December Holiday Programme"
-STAFF_DOMAIN = "shulenionline.test"
+STAFF_DOMAIN = "shulenionline.com"
 FAMILY_DOMAIN = "mail.test"
 
 SUBJECTS = ("Mathematics", "English", "Kiswahili", "Biology", "Chemistry", "Physics", "Geography")
@@ -293,8 +293,11 @@ class Command(BaseCommand):
         return candidate
 
     def user(self, first, last, role, domain, *, login=False, phone=""):
+        # The one sign-in account per role gets an easy address: admin@shulenionline.com etc.
+        email = f"{role.lower()}@{STAFF_DOMAIN}" if login else self.email(first, last, domain)
+        self.used_emails.add(email)
         user = User(
-            email=self.email(first, last, domain),
+            email=email,
             first_name=first,
             last_name=last,
             role=role,

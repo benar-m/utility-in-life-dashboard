@@ -32,7 +32,7 @@ If `npm` is unavailable, the bundled workspace fallback is:
 
 Open `http://localhost:5173/` for the public student hub. Staff can sign in at `/login` with the seeded admin account:
 
-- Email: `lilian.wairimu@shulenionline.test`
+- Email: `admin@shulenionline.com`
 - Password: `Shuleni-2026!`
 
 `manage.py seed` also prints a teacher, parent and student login with the same password.

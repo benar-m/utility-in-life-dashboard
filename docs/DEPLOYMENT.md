@@ -1,6 +1,6 @@
 # Utility in Life API deployment
 
-Production target: Ubuntu EC2 at `52.23.172.171`, API domain `utilapi.oxlabs.co.ke`, frontend origin `https://utillife.oxlabs.co.ke`.
+Production target: Ubuntu EC2 at `13.60.43.129` (moved from `52.23.172.171` in Dec 2026), API domain `utilapi.oxlabs.co.ke`, frontend origin `https://utillife.oxlabs.co.ke`.
 
 ## Public API base URL
 
