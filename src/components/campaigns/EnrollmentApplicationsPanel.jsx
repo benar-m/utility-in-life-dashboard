@@ -44,22 +44,31 @@ function AcceptModal({ application, onClose, onAccepted }) {
     }
   };
 
+  const isFull = (classGroup) => Boolean(classGroup.capacity) && classGroup.enrolled_count >= classGroup.capacity;
+  const selected = classes.find((classGroup) => String(classGroup.id) === choice);
+  let hint = "";
+  if (selected) {
+    const left = selected.capacity ? selected.capacity - selected.enrolled_count : null;
+    hint = left === null ? "No class size limit." : `${left} of ${selected.capacity} places left.`;
+  }
+  if (classes.some(isFull)) hint = `${hint} Full classes are greyed out.`.trim();
+
   return (
     <Modal isOpen={Boolean(application)} onClose={onClose} title="Accept application" description={application ? `Create a student record for ${application.student_name}.` : ""}>
       <form onSubmit={accept}>
         <div className="space-y-4 px-6 py-5">
           {error && <InlineAlert>{error}</InlineAlert>}
-          <FormField label="Place in class" htmlFor="accept-class" hint="Full classes can't take more students.">
+          <FormField label="Place in class" htmlFor="accept-class" hint={hint}>
             <select id="accept-class" value={choice} onChange={(event) => setChoice(event.target.value)} className={inputClassName}>
               <option value={NO_CLASS}>No class yet (just create the student)</option>
               {classes.map((classGroup) => {
-                const isFull = Boolean(classGroup.capacity) && classGroup.enrolled_count >= classGroup.capacity;
+                const full = isFull(classGroup);
                 const isRequested = application?.requested_class?.id === classGroup.id;
                 return (
-                  <option key={classGroup.id} value={classGroup.id} disabled={isFull}>
+                  <option key={classGroup.id} value={classGroup.id} disabled={full}>
                     {classGroup.name} · {classGroup.enrolled_count}/{classGroup.capacity || "∞"}
                     {isRequested ? " (requested)" : ""}
-                    {isFull ? " (full)" : ""}
+                    {full ? " (full)" : ""}
                   </option>
                 );
               })}
